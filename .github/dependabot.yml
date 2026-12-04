@@ -1,0 +1,27 @@
+# Keeps the SHA-pinned actions in .github/workflows and the hash-locked
+# requirements.txt current. Each update is a pull request that runs the ci
+# build (mkdocs build --strict with pip --require-hashes), so an update that
+# needs a new, unhashed dependency fails there instead of reaching main.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      python:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: chore

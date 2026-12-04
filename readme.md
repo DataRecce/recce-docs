@@ -98,3 +98,7 @@ Try to keep animated gifs no bigger than around 1MB. Only use multiple large gif
 
 
 
+
+## Dependency updates
+
+Dependabot (`.github/dependabot.yml`) opens weekly grouped pull requests for the pinned GitHub Actions and for `requirements.txt`. Each one runs the `ci` build, which installs with `--require-hashes`. If an update needs a new dependency that has no hash, regenerate the lockfile with uv as described above and push to the Dependabot branch.
