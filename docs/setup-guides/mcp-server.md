@@ -60,7 +60,7 @@ dbt docs generate --target-path target-base
 This creates `target-base/manifest.json` and `target-base/catalog.json`. The MCP server compares these two artifact sets to produce diffs.
 
 !!! note
-    If `target-base/` is missing, the MCP server starts in **single-source mode** — all tools remain available, but diff results show no changes because both sides reference the same data. Generate base artifacts to enable real comparisons.
+    If `target-base/` is missing, the MCP server starts in **single-environment mode**: all tools remain available, but diff results show no changes because both sides reference the same data. Generate base artifacts to enable real comparisons.
 
 ## Installation
 
@@ -197,7 +197,7 @@ Choose the tab for your AI agent. **stdio** is simpler (no separate process to m
 
 ## Available tools
 
-The MCP server exposes these tools to your AI agent. Tools are grouped by function: metadata tools work with dbt artifacts only, while diff tools require a warehouse connection.
+The MCP server exposes these tools to your AI agent. Tools are grouped by function: metadata tools work with dbt artifacts only, diff tools require a warehouse connection, and check management tools list, run, and create validation checks on the running server.
 
 ### Metadata and lineage tools
 
