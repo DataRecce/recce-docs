@@ -27,12 +27,22 @@ mkdocs build --strict             # Build static site to /site (same check as CI
 
 | Path | Purpose |
 |------|---------|
-| `docs/` | Markdown source files (numbered sections) |
+| `docs/` | Markdown source files |
 | `mkdocs.yml` | Site config and nav structure |
-| `claude/` | Writing principles and terminology guides |
+| `claude/` | Docs-specific writing principles, terminology, and site map |
+| `.claude/skills/` | Local Claude Code skills (docs guide) |
 | `docs/assets/images/` | Screenshots and diagrams |
 | `site/` | Built output (git-ignored) |
 
 ## Knowledge Base
 
 → `claude/KNOWLEDGE_BASE.md`
+
+## Plugin Dependency
+
+Voice, formatting, QA, and AISEO reviews are provided by the `recce-team` plugin. Add the recce-team marketplace, then install the plugin:
+
+```
+claude plugin marketplace add DataRecce/recce-team
+claude plugin install recce-team@recce-marketplace
+```

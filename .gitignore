@@ -5,6 +5,9 @@ site/
 node_modules/
 .cache/
 .nvmrc
+# Local Claude Code state: per-user settings and planning scratch files
+.claude/superpowers/
+.claude/settings.local.json
 .idea/
 scripts/__pycache__/
 
