@@ -34,6 +34,10 @@ mkdocs build --strict             # Build static site to /site (same check as CI
 | `docs/assets/images/` | Screenshots and diagrams |
 | `site/` | Built output (git-ignored) |
 
+## Knowledge Base
+
+→ `claude/KNOWLEDGE_BASE.md`
+
 ## Plugin Dependency
 
 Voice, formatting, QA, and AISEO reviews are provided by the `recce-team` plugin. Install it:

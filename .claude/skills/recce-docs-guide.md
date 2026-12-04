@@ -3,8 +3,8 @@ name: recce-docs-guide
 description: >
   Use when writing, editing, or reviewing any documentation in this repo.
   Triggers on any work touching files under docs/, mkdocs.yml, or claude/.
-  Handles MkDocs conventions, page structure, and formatting standards.
-  Delegates voice, terminology, QA, and AISEO to the recce-team plugin.
+  Handles MkDocs Material syntax: figures, admonitions, code blocks, paths.
+  Delegates voice, terminology, page structure, nav, QA, and AISEO to the recce-team plugin.
 ---
 
 # Recce Docs Guide
@@ -24,7 +24,7 @@ If the plugin is NOT installed, stop and show:
 >
 > Then retry your request.
 
-Do not proceed without the plugin.
+Do not proceed without the plugin. This check is best-effort: a skill cannot verify another skill at runtime, so confirm the plugin is installed when in doubt.
 
 ## Scope detection
 
@@ -65,43 +65,11 @@ The user can override: request full workflow on a small edit, or lightweight on 
    - QA review (`/recce-team:qa`)
    - AISEO review (`/recce-team:aiseo-review`)
 3. Apply MkDocs conventions below on top of the drafted content
-4. Handle nav updates and redirects in `mkdocs.yml`
+4. Follow `recce-team:writing-content` (`reference/doc-update.md`) for `mkdocs.yml` nav updates and redirects
 
 ## MkDocs conventions
 
-### Page structure template
-
-Every documentation page should follow this structure:
-
-```markdown
----
-title: [Descriptive Title]
----
-
-# [H1 Title - Title Case, matches page title]
-
-[Brief introduction — what this page covers and why it matters]
-
-## [Value-first conceptual overview]
-[Explain the concept, especially why and what value it provides, before implementation]
-
-## [Step-by-step guide]
-[Numbered steps with code examples or screenshots]
-
-## [Common scenarios/use cases]
-[Real-world applications and variations]
-
-## [Troubleshooting] (if applicable)
-[Common issues and solutions]
-
-## [What's next]
-[Links to related topics and logical next steps]
-```
-
-### Heading capitalization
-
-- **Page title (H1):** Title Case — capitalize every word
-- **H2 and below:** Sentence case — only capitalize the first word
+This section covers MkDocs Material syntax only. For page structure (concept, tutorial, and reference templates), heading style, and bold usage, see `recce-team:writing-content` (`reference/doc.md` and `reference/formatting.md`).
 
 ### Image format
 
@@ -162,23 +130,6 @@ recce server
   existing_line
 - removed_line
 + added_line
-```
-
-### Bold usage
-
-Use bold sparingly. Too many highlights lose focus and make content harder to read.
-
-### Navigation updates
-
-When adding or moving pages:
-1. Update `mkdocs.yml` nav section
-2. Add redirects under `plugins > redirects > redirect_maps` for moved/deleted pages:
-
-```yaml
-plugins:
-  - redirects:
-      redirect_maps:
-        'old-path/file.md': 'new-path/file.md'
 ```
 
 ### File and path conventions
