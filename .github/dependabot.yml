@@ -1,13 +1,25 @@
 # Keeps the SHA-pinned actions in .github/workflows and the hash-locked
 # requirements.txt current. Each update is a pull request that runs the ci
-# build (mkdocs build --strict with pip --require-hashes), so an update that
-# needs a new, unhashed dependency fails there instead of reaching main.
+# build (pip install --require-hashes, then mkdocs build --strict).
+#
+# Python caveat: requirements.txt is generated with `uv pip compile`, which
+# Dependabot does not support. Because requirements.in sits next to
+# requirements.txt, Dependabot treats the pair as a pip-compile project and
+# regenerates the lockfile with pip-compile for the runner's platform.
+# Pins and hashes are valid, but the diff can include formatting changes and
+# can drop entries that apply only to other platforms or interpreters
+# (environment markers). See "Dependency updates" in readme.md.
+#
+# Cooldown: a release is not proposed until it is 7 days old. This applies to
+# version updates only; security updates are not delayed.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns:
@@ -19,6 +31,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     groups:
       python:
         patterns:
