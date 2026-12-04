@@ -11,10 +11,10 @@ Documentation for Recce, a Data Review Agent that automates data validation for 
 ## Commands
 
 ```shell
-pip install -r requirements.txt  # Install Python deps
+pip install -r requirements.txt  # Install Python deps (hash-locked; edit requirements.in, regenerate with uv: see readme)
 npm install                       # Install Node deps
 mkdocs serve                      # Local dev server (localhost:8000)
-mkdocs build                      # Build static site to /site
+mkdocs build --strict             # Build static site to /site (same check as CI)
 ```
 
 ## Key Patterns

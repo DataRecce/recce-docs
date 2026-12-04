@@ -20,8 +20,8 @@ extra:
   generator: false
   social:
     - icon: fontawesome/brands/discord
-      link: https://discord.gg/HUUx9fyphJ
-      name: Recce on Discord
+      link: https://discord.gg/DnmXC4ehsy
+      name: Join our community on Discord
     - icon: fontawesome/brands/x-twitter
       link: https://x.com/datarecce
       name: Recce on X (Twitter)
@@ -50,6 +50,7 @@ nav:
       - What's Recce:
           - index.md
           - whats-recce/cloud-vs-oss.md
+          - whats-recce/glossary.md
           - Changelog: "https://reccehq.com/changelog/"
       - Getting Started:
           - Start with Cloud: getting-started/start-free-with-cloud.md
@@ -60,6 +61,7 @@ nav:
           - Connect Data Warehouse: setup-guides/connect-to-warehouse.md
           - Environment Setup: setup-guides/environment-setup.md
           - Environment Best Practices: setup-guides/environment-best-practices.md
+          - Advanced Environment Setup: setup-guides/environment-advanced.md
           - dbt Cloud Setup: setup-guides/dbt-cloud-setup.md
           - Setup CD: setup-guides/setup-cd.md
           - Setup CI: setup-guides/setup-ci.md
@@ -69,6 +71,7 @@ nav:
           - using-recce/admin-setup.md
           - using-recce/data-developer.md
           - using-recce/data-reviewer.md
+          - Refresh Base: using-recce/staleness-banner.md
           - using-recce/cli-commands.md
           - Workflow in OSS: using-recce/oss-workflow.md
       - What You Can Explore:
@@ -77,7 +80,7 @@ nav:
           - what-you-can-explore/code-change.md
           - what-you-can-explore/column-level-lineage.md
           - what-you-can-explore/impact-radius.md
-          - what-you-can-explore/breaking-change-analysis.md
+          - Change Classification: what-you-can-explore/change-classification.md
           - what-you-can-explore/data-diffing.md
           - what-you-can-explore/multi-models.md
       - Collaboration:
@@ -88,6 +91,7 @@ nav:
       - Reference:
           - technical-concepts/configuration.md
           - technical-concepts/state-file.md
+          - Telemetry and Privacy: technical-concepts/telemetry.md
 
   - Blog: "https://blog.reccehq.com"
   - Changelog: "https://reccehq.com/changelog/"
@@ -151,6 +155,8 @@ plugins:
   - redirects:
       redirect_maps:
         # Old numbered paths to new unnumbered paths
+        # Renamed page (DRC-3554): Breaking Change Analysis -> Change Classification
+        'what-you-can-explore/breaking-change-analysis.md': 'what-you-can-explore/change-classification.md'
         '1-whats-recce/cloud-vs-oss.md': 'whats-recce/cloud-vs-oss.md'
         '1-whats-recce/community-support.md': 'whats-recce/cloud-vs-oss.md'
         '2-getting-started/start-free-with-cloud.md': 'getting-started/start-free-with-cloud.md'
@@ -176,13 +182,13 @@ plugins:
         '3-visualized-change/column-level-lineage.md': 'what-you-can-explore/column-level-lineage.md'
         '3-visualized-change/multi-models.md': 'what-you-can-explore/multi-models.md'
         '4-downstream-impacts/impact-radius.md': 'what-you-can-explore/impact-radius.md'
-        '4-downstream-impacts/breaking-change-analysis.md': 'what-you-can-explore/breaking-change-analysis.md'
+        '4-downstream-impacts/breaking-change-analysis.md': 'what-you-can-explore/change-classification.md'
         '5-what-you-can-explore/summary.md': 'what-you-can-explore/summary.md'
         '5-what-you-can-explore/lineage-diff.md': 'what-you-can-explore/lineage-diff.md'
         '5-what-you-can-explore/code-change.md': 'what-you-can-explore/code-change.md'
         '5-what-you-can-explore/column-level-lineage.md': 'what-you-can-explore/column-level-lineage.md'
         '5-what-you-can-explore/impact-radius.md': 'what-you-can-explore/impact-radius.md'
-        '5-what-you-can-explore/breaking-change-analysis.md': 'what-you-can-explore/breaking-change-analysis.md'
+        '5-what-you-can-explore/breaking-change-analysis.md': 'what-you-can-explore/change-classification.md'
         '5-what-you-can-explore/data-diffing.md': 'what-you-can-explore/data-diffing.md'
         '5-what-you-can-explore/multi-models.md': 'what-you-can-explore/multi-models.md'
         '5-data-diffing/row-count-diff.md': 'what-you-can-explore/data-diffing.md'
@@ -218,6 +224,10 @@ plugins:
   - social:
       cards_layout_options:
         background_color: "#2A6CA7"
+
+hooks:
+  - scripts/build_llms_full.py
+  - scripts/build_md_mirrors.py
 
 watch:
   - docs
