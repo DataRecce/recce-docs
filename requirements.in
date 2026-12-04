@@ -1,0 +1,10 @@
+# Direct dependencies for the docs build. requirements.txt is generated from
+# this file with uv (install it with `pipx install uv` or `brew install uv`).
+# After adding a dependency here, regenerate the hashed lockfile with:
+#   uv pip compile requirements.in --universal --python-version 3.13 --generate-hashes -o requirements.txt
+# Plain regeneration keeps existing pins. To upgrade one package, append
+# `--upgrade-package <name>`; to upgrade everything, append `--upgrade`.
+mkdocs<2
+mkdocs-material[imaging]
+mkdocs-redirects
+mkdocs-glightbox

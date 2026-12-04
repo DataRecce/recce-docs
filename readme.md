@@ -7,10 +7,26 @@ npm install
 npm install -g sass
 ```
 
+Python version: see `.python-version` (3.13).
+
+`requirements.txt` is a hash-locked file generated from `requirements.in` with [uv](https://docs.astral.sh/uv/) (`pipx install uv` or `brew install uv`). After adding a dependency to `requirements.in`, regenerate the lockfile:
+
+```
+uv pip compile requirements.in --universal --python-version 3.13 --generate-hashes -o requirements.txt
+```
+
+Plain regeneration keeps the existing pins. To upgrade one package, add `--upgrade-package <name>`; to upgrade everything, add `--upgrade`.
+
+## Deploy
+
+Pushes to `main` build the site and publish it to GitHub Pages through the `ci` workflow (`.github/workflows/ci.yml`). Pull requests run the same build without deploying.
+
+To redeploy without a new commit, use "Run workflow" on `main` in the Actions tab, or `gh workflow run ci.yml --ref main`. Local `mkdocs gh-deploy` is retired: it only pushes to the `gh-pages` branch, which no longer publishes the site.
+
 ## Build & Serve
 
-Build static site
-`mkdocs build`
+Build static site (the same check CI runs)
+`mkdocs build --strict`
 
 Start local server
 `mkdocs serve`
