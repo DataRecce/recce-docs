@@ -40,8 +40,9 @@ mkdocs build --strict             # Build static site to /site (same check as CI
 
 ## Plugin Dependency
 
-Voice, formatting, QA, and AISEO reviews are provided by the `recce-team` plugin. Install it:
+Voice, formatting, QA, and AISEO reviews are provided by the `recce-team` plugin. Add the recce-team marketplace, then install the plugin:
 
 ```
-claude plugin add https://github.com/DataRecce/recce-team
+claude plugin marketplace add DataRecce/recce-team
+claude plugin install recce-team@recce-marketplace
 ```

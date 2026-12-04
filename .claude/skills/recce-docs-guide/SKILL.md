@@ -17,9 +17,10 @@ If the plugin is NOT installed, stop and show:
 
 > The `recce-team` plugin is required for writing principles, terminology, QA, and AISEO reviews.
 >
-> Install it:
+> Add the recce-team marketplace, then install the plugin:
 > ```
-> claude plugin add https://github.com/DataRecce/recce-team
+> claude plugin marketplace add DataRecce/recce-team
+> claude plugin install recce-team@recce-marketplace
 > ```
 >
 > Then retry your request.
