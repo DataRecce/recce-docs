@@ -1,0 +1,7 @@
+# Direct dependencies for the docs build. Edit this file, then regenerate the
+# hashed lockfile with:
+#   uv pip compile requirements.in --universal --python-version 3.13 --generate-hashes -o requirements.txt
+mkdocs<2
+mkdocs-material[imaging]
+mkdocs-redirects
+mkdocs-glightbox

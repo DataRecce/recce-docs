@@ -7,6 +7,16 @@ npm install
 npm install -g sass
 ```
 
+`requirements.txt` is a hash-locked file generated from `requirements.in`. To add or upgrade a Python dependency, edit `requirements.in` and regenerate:
+
+```
+uv pip compile requirements.in --universal --python-version 3.13 --generate-hashes -o requirements.txt
+```
+
+## Deploy
+
+Pushes to `main` build the site and publish it to GitHub Pages through the `ci` workflow (`.github/workflows/ci.yml`). Pull requests run the same build without deploying.
+
 ## Build & Serve
 
 Build static site
